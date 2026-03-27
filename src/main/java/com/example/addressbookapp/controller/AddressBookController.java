@@ -1,39 +1,52 @@
 package com.example.addressbookapp.controller;
 
-import org.springframework.http.ResponseEntity;
+import com.example.addressbookapp.dto.AddressBookDTO;
+import com.example.addressbookapp.model.AddressBookData;
+import com.example.addressbookapp.service.IAddressBookService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/addressbook")
 public class AddressBookController {
 
-    // GET
+    @Autowired
+    private IAddressBookService service;
+
+    // GET ALL
     @GetMapping("/")
-    public ResponseEntity<String> getAll() {
-        return ResponseEntity.ok("GET Call Successful");
+    public List<AddressBookData> getAll() {
+        return service.getAll();
     }
 
     // GET BY ID
     @GetMapping("/get/{id}")
-    public ResponseEntity<String> getById(@PathVariable int id) {
-        return ResponseEntity.ok("GET by ID: " + id);
+    public AddressBookData getById(@PathVariable int id) {
+        return service.getById(id);
     }
 
-    // POST
+    // CREATE (UC10 FIX HERE ✅)
     @PostMapping("/create")
-    public ResponseEntity<String> create() {
-        return ResponseEntity.ok("POST Call Successful");
+    public AddressBookData create(@Valid @RequestBody AddressBookDTO dto) {
+        return service.create(dto);
     }
 
-    // PUT
+    // UPDATE (IMPORTANT FIX ✅)
     @PutMapping("/update/{id}")
-    public ResponseEntity<String> update(@PathVariable int id) {
-        return ResponseEntity.ok("PUT Call Successful for id: " + id);
+    public AddressBookData update(@PathVariable int id,
+                                  @Valid @RequestBody AddressBookDTO dto) {
+        return service.update(id, dto);
     }
 
     // DELETE
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> delete(@PathVariable int id) {
-        return ResponseEntity.ok("DELETE Call Successful for id: " + id);
+    public String delete(@PathVariable int id) {
+        service.delete(id);
+        return "Deleted Successfully";
     }
 }
