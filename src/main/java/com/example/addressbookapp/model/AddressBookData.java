@@ -1,11 +1,20 @@
 package com.example.addressbookapp.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "address_book")
 public class AddressBookData {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
     private String name;
     private String address;
     private String phoneNumber;
+
+    public AddressBookData() {}
 
     public AddressBookData(int id, String name, String address, String phoneNumber) {
         this.id = id;
@@ -14,19 +23,20 @@ public class AddressBookData {
         this.phoneNumber = phoneNumber;
     }
 
-    public int getId() {
-        return id;
+    public AddressBookData(String name, String address, String phoneNumber) {
+        this.name = name;
+        this.address = address;
+        this.phoneNumber = phoneNumber;
     }
 
-    public String getName() {
-        return name;
-    }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public String getAddress() {
-        return address;
-    }
+    public String getName() { return name; }
+    public String getAddress() { return address; }
+    public String getPhoneNumber() { return phoneNumber; }
 
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
+    public void setName(String name) { this.name = name; }
+    public void setAddress(String address) { this.address = address; }
+    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
 }
