@@ -1,7 +1,11 @@
 package com.example.addressbookapp.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class AddressBookDTO {
 
     @NotBlank(message = "Name cannot be empty")
@@ -12,8 +16,4 @@ public class AddressBookDTO {
 
     @NotBlank(message = "Phone number cannot be empty")
     private String phoneNumber;
-
-    public String getName() { return name; }
-    public String getAddress() { return address; }
-    public String getPhoneNumber() { return phoneNumber; }
 }
