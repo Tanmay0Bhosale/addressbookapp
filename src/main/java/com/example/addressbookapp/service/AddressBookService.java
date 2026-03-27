@@ -1,6 +1,7 @@
 package com.example.addressbookapp.service;
 
 import com.example.addressbookapp.dto.AddressBookDTO;
+import com.example.addressbookapp.exception.AddressBookException;
 import com.example.addressbookapp.model.AddressBookData;
 import com.example.addressbookapp.repository.AddressBookRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,8 @@ public class AddressBookService implements IAddressBookService {
 
     @Override
     public AddressBookData getById(int id) {
-        return repository.findById(id).orElse(null);
+        return repository.findById(id)
+                .orElseThrow(() -> new AddressBookException("Contact not found"));
     }
 
     @Override
